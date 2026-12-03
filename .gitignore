@@ -1,0 +1,11 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Biometric data and attendance records: never commit
+*.db
+*.db-*
+
+# Firmware copy with real Wi-Fi credentials
+*.local.py
