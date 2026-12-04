@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1270" width="1200" height="1270" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+<title id="t">Smart Attendance: how a scan and an enrollment work</title><desc id="d">The ESP32 reads a card and sends its ID to the laptop. The laptop looks up the card, checks the face, logs the result and replies. The ESP32 then plays a sound. Enrollment stores an averaged 128-number face record.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1200" height="1270" fill="#fff"/>
+<rect x="16" y="16" width="364" height="1010" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="34" y="45" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="start">ESP32 (MicroPython)</text>
+<rect x="440" y="16" width="744" height="1010" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+<text x="458" y="45" font-size="18" font-weight="700" fill="#15803d" text-anchor="start">Laptop server (Python, FastAPI)</text>
+<rect x="16" y="1048" width="1168" height="206" rx="14" fill="#faf5ff" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="34" y="1077" font-size="18" font-weight="700" fill="#6d28d9" text-anchor="start">Enrollment (Streamlit dashboard + server)</text>
+<path d="M200,149 V183" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M200,247 V271" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M200,369 V401" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="210" y="390" font-size="14" font-weight="600" fill="#475569" text-anchor="start">no</text>
+<path d="M200,459 V491" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M90,320 H42" fill="none" stroke="#475569" stroke-width="1.8"/>
+<text x="66" y="312" font-size="14" font-weight="600" fill="#475569" text-anchor="middle">yes</text>
+<path d="M70,875 H42 V215 H68" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M200,589 V768" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="210" y="620" font-size="14" font-weight="600" fill="#475569" text-anchor="start">no: error</text>
+<text x="210" y="642" font-size="14" font-weight="600" fill="#475569" text-anchor="start">(also if no reply</text>
+<text x="210" y="662" font-size="14" font-weight="600" fill="#475569" text-anchor="start">within 15 s)</text>
+<path d="M310,540 H410 V120 H488" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="318" y="531" font-size="14" font-weight="600" fill="#475569" text-anchor="start">yes</text>
+<rect x="372" y="290" width="76" height="46" fill="#fff" stroke="#cbd5e1" rx="6"/>
+<text x="410" y="309" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">Wi-Fi</text>
+<text x="410" y="327" font-size="13" font-weight="400" fill="#1f2937" text-anchor="middle">POST /scan</text>
+<path d="M620,149 V168" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M620,262 V285" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="630" y="279" font-size="14" font-weight="600" fill="#475569" text-anchor="start">yes</text>
+<path d="M620,375 V395" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="630" y="391" font-size="14" font-weight="600" fill="#475569" text-anchor="start">yes</text>
+<path d="M620,475 V498" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M620,602 V621" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="630" y="618" font-size="14" font-weight="600" fill="#475569" text-anchor="start">no, time is up</text>
+<path d="M620,719 V744" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="630" y="738" font-size="14" font-weight="600" fill="#475569" text-anchor="start">no</text>
+<path d="M750,215 H878" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="800" y="207" font-size="14" font-weight="600" fill="#475569" text-anchor="start">no</text>
+<path d="M750,330 H878" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="800" y="322" font-size="14" font-weight="600" fill="#475569" text-anchor="start">no</text>
+<path d="M880,435 H762" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="820" y="427" font-size="14" font-weight="600" fill="#475569" text-anchor="middle">frames</text>
+<path d="M750,550 H878" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="800" y="542" font-size="14" font-weight="600" fill="#475569" text-anchor="start">yes</text>
+<path d="M750,670 H878" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="800" y="662" font-size="14" font-weight="600" fill="#475569" text-anchor="start">yes</text>
+<path d="M1140,215 H1164" fill="none" stroke="#475569" stroke-width="1.8"/>
+<path d="M1140,330 H1164" fill="none" stroke="#475569" stroke-width="1.8"/>
+<path d="M1140,550 H1164" fill="none" stroke="#475569" stroke-width="1.8"/>
+<path d="M1140,670 H1164" fill="none" stroke="#475569" stroke-width="1.8"/>
+<path d="M1164,215 V862 H1142" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M750,775 H1010 V822" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M880,862 H332" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="372" y="839" width="76" height="46" fill="#fff" stroke="#cbd5e1" rx="6"/>
+<text x="410" y="858" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">Wi-Fi</text>
+<text x="410" y="876" font-size="13" font-weight="400" fill="#1f2937" text-anchor="middle">JSON reply</text>
+<path d="M1010,900 V932" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="70.0" y="91.0" width="260" height="58" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<text x="200" y="115.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">Power on</text>
+<text x="200" y="135.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Join Wi-Fi, play 3-note chirp</text>
+<rect x="70.0" y="184.0" width="260" height="62" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<text x="200" y="210.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">Wait for a card</text>
+<text x="200" y="230.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Check RC522 every 100 ms</text>
+<polygon points="200,271.0 310.0,320 200,369.0 90.0,320" fill="#fef9e7" stroke="#b7791f" stroke-width="1.5"/>
+<text x="200" y="315.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">Same card in</text>
+<text x="200" y="335.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">the last 3 s?</text>
+<rect x="70.0" y="401.0" width="260" height="58" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<text x="200" y="425.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">Card read</text>
+<text x="200" y="445.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Short tick</text>
+<polygon points="200,491.0 310.0,540 200,589.0 90.0,540" fill="#fef9e7" stroke="#b7791f" stroke-width="1.5"/>
+<text x="200" y="535.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">Wi-Fi</text>
+<text x="200" y="555.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">connected?</text>
+<rect x="70" y="770" width="260" height="210" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<text x="200" y="800" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Play the result</text>
+<text x="86" y="843" font-size="14" font-weight="700" fill="#15803d" text-anchor="start">granted</text>
+<text x="188" y="843" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">rising chirp</text>
+<text x="86" y="879" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="start">denied</text>
+<text x="188" y="879" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">3 low beeps</text>
+<text x="86" y="915" font-size="14" font-weight="700" fill="#475569" text-anchor="start">unknown</text>
+<text x="188" y="915" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">1 long low beep</text>
+<text x="86" y="951" font-size="14" font-weight="700" fill="#475569" text-anchor="start">busy / error</text>
+<text x="188" y="951" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">high-low-high</text>
+<rect x="490.0" y="91.0" width="260" height="58" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<text x="620" y="115.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">Receive card UID</text>
+<text x="620" y="135.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">from the ESP32</text>
+<polygon points="620,168.0 750.0,215 620,262.0 490.0,215" fill="#fef9e7" stroke="#b7791f" stroke-width="1.5"/>
+<text x="620" y="210.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">Card enrolled?</text>
+<text x="620" y="230.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Look up in SQLite</text>
+<polygon points="620,285.0 750.0,330 620,375.0 490.0,330" fill="#fef9e7" stroke="#b7791f" stroke-width="1.5"/>
+<text x="620" y="335.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">Scanner free?</text>
+<rect x="480.0" y="395.0" width="280" height="80" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<text x="620" y="420.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">Check the face, up to 6 s</text>
+<text x="620" y="440.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Largest face to 128 numbers,</text>
+<text x="620" y="460.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">distance to the stored face</text>
+<polygon points="620,498.0 750.0,550 620,602.0 490.0,550" fill="#fef9e7" stroke="#b7791f" stroke-width="1.5"/>
+<text x="620" y="545.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">2 frames</text>
+<text x="620" y="565.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">under 0.50?</text>
+<polygon points="620,621.0 750.0,670 620,719.0 490.0,670" fill="#fef9e7" stroke="#b7791f" stroke-width="1.5"/>
+<text x="620" y="675.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">Any face found?</text>
+<rect x="490.0" y="746.0" width="260" height="58" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="620" y="770.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">denied</text>
+<text x="620" y="790.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">&quot;No face seen&quot;</text>
+<rect x="880.0" y="184.0" width="260" height="62" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="1010" y="210.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">unknown</text>
+<text x="1010" y="230.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Remember UID for enrollment</text>
+<rect x="880.0" y="301.0" width="260" height="58" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="1010" y="325.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">busy</text>
+<text x="1010" y="345.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Another check is running</text>
+<rect x="880.0" y="404.0" width="260" height="62" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+<text x="1010" y="430.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">Osmo Pocket 3</text>
+<text x="1010" y="450.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Camera, USB webcam mode</text>
+<rect x="880.0" y="521.0" width="260" height="58" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="1010" y="545.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">granted</text>
+<text x="1010" y="565.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">&quot;Welcome &lt;name&gt;&quot;</text>
+<rect x="880.0" y="641.0" width="260" height="58" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="1010" y="665.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">denied</text>
+<text x="1010" y="685.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">&quot;Face does not match&quot;</text>
+<path d="M880.0,833.0 V891.0 A130.0,9 0 0 0 1140.0,891.0 V833.0" fill="#ede9fe" stroke="#6d4fc2" stroke-width="1.5"/><ellipse cx="1010" cy="833.0" rx="130.0" ry="9" fill="#ede9fe" stroke="#6d4fc2" stroke-width="1.5"/>
+<text x="1010" y="865.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">Log in SQLite, then reply</text>
+<text x="1010" y="885.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">(busy is not logged)</text>
+<rect x="860.0" y="934.0" width="300" height="62" rx="8" fill="#faf5ff" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="1010" y="960.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">Dashboard</text>
+<text x="1010" y="980.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Live scans, attendance, CSV export</text>
+<path d="M216.0,1145 H259.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M451.0,1145 H494.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M696.0,1145 H739.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M931.0,1145 H969.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="36.0" y="1104.0" width="180" height="82" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<text x="126" y="1130.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">1. Tap new card</text>
+<text x="126" y="1150.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Server remembers</text>
+<text x="126" y="1170.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">its UID</text>
+<rect x="261.0" y="1104.0" width="190" height="82" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<text x="356" y="1130.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">2. Fill in the form</text>
+<text x="356" y="1150.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Student ID, name,</text>
+<text x="356" y="1170.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">consent</text>
+<rect x="496.0" y="1104.0" width="200" height="82" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<text x="596" y="1130.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">3. Capture face</text>
+<text x="596" y="1150.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Up to 10 samples</text>
+<text x="596" y="1170.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">in 20 s</text>
+<rect x="741.0" y="1104.0" width="190" height="82" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<text x="836" y="1130.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">4. Average</text>
+<text x="836" y="1150.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">One set of 128</text>
+<text x="836" y="1170.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">numbers</text>
+<path d="M971.0,1110.0 V1180.0 A95.0,9 0 0 0 1161.0,1180.0 V1110.0" fill="#ede9fe" stroke="#6d4fc2" stroke-width="1.5"/><ellipse cx="1066" cy="1110.0" rx="95.0" ry="9" fill="#ede9fe" stroke="#6d4fc2" stroke-width="1.5"/>
+<text x="1066" y="1148.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">5. Save to SQLite</text>
+<text x="1066" y="1168.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Student record, no photos</text>
+<path d="M596,1186 V1212 H650" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="658" y="1217" font-size="14" font-weight="600" fill="#475569" text-anchor="start">fewer than 5 samples: enrollment fails, nothing saved</text>
+</svg>
